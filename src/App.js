@@ -1,23 +1,39 @@
-import logo from './logo.svg';
-import './App.css';
+import React, { useState } from "react";
+import { useDispatch, useSelector } from "react-redux";
+import { addTask } from "./taskSlice";
 
 function App() {
+  const [task, setTask] = useState("");
+
+  const dispatch = useDispatch();
+  const tasks = useSelector((state) => state.task.tasks);
+
+  const handleAdd = () => {
+    if (task.trim() === "") return;
+
+    dispatch(addTask(task));
+    setTask("");
+  };
+
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
+    <div style={{ padding: "20px" }}>
+      <h1>Task Manager</h1>
+
+      <input
+        value={task}
+        onChange={(e) => setTask(e.target.value)}
+        placeholder="Enter task"
+      />
+
+      <button onClick={handleAdd}>Add Task</button>
+
+      <ul>
+        {tasks.length === 0 ? (
+          <p>No tasks yet</p>
+        ) : (
+          tasks.map((t) => <li key={t.id}>{t.text}</li>)
+        )}
+      </ul>
     </div>
   );
 }
