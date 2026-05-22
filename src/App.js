@@ -16,10 +16,11 @@ function App() {
   };
 
   return (
-    <div style={{ padding: "20px" }}>
+    <div className="container">
       <h1>Task Manager</h1>
 
       <input
+        type="text"
         value={task}
         onChange={(e) => setTask(e.target.value)}
         placeholder="Enter task"
@@ -31,7 +32,9 @@ function App() {
         {tasks.length === 0 ? (
           <p>No tasks yet</p>
         ) : (
-          tasks.map((t) => <li key={t.id}>{t.text}</li>)
+          tasks.map((t) => (
+            <li key={t.id}>{t.text}</li>
+          ))
         )}
       </ul>
     </div>
